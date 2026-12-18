@@ -34,7 +34,11 @@ Version is managed in `setup.cfg` via bumpversion (current: 2.0.0). The `support
 
 ## CD Pipeline
 
-On push to `main`, `.github/workflows/CD.yml` builds the package for three Ubuntu codenames (jammy, noble, oracular) and publishes each to the corresponding InfraHouse S3-backed APT repository using `ih-s3-reprepro`.
+On push to `main`, and by hand, `.github/workflows/CD.yml` calls infrahouse/workflows' `debian-package.yml` at `v1`
+(its README documents it): `make install-infrahouse-repo`, `make bootstrap` and `OS_VERSION=noble make package` on
+`ubuntu-24.04`, then, with the role `ih-tf-infrahouse-puppet-data-github`, `ih-s3-reprepro includedeb` into the
+`infrahouse-release-noble` APT repository. A change to the build belongs in this repository's Makefile, not in the
+workflow.
 
 ## Hiera Data Architecture
 
